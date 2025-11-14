@@ -71,6 +71,18 @@ def collision():
         segments[0].goto(head.xcor(), head.ycor())
     return
 
+def fail_border():
+    if head.xcor() > 340 or head.xcor() <  -340 or head.ycor() > 340 or head.ycor() < -340:
+        time.sleep(1)
+        head.goto(0,0)
+        head.direction = 'stop'
+
+        # Changing segment to first move before deleting to remove delay
+        for segment in segments:
+            segment.goto(1000,1000)
+        segments.clear()
+    return
+
 
 # Keyboard Bindings for directions
 wn.listen()
@@ -83,6 +95,8 @@ wn.onkeypress(lambda: go_direction('right'), 'd')
 # Main game loop
 while True:
     wn.update()
+
+    fail_border()
 
     collision()
 
