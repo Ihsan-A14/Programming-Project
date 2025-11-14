@@ -5,6 +5,8 @@ import turtle
 import time
 
 delay = 0.1
+score = 0
+h_score = 0
 
 #set up a window/screen
 wn = turtle.Screen()
@@ -30,12 +32,23 @@ food.color('red')
 food.penup()
 food.goto(0, 100)
 
+
+# Pen - for score and high score
+pen = turtle.Turtle()
+pen.speed(0)
+pen.shape('square')
+pen.color('white')
+pen.penup()
+pen.goto(0, 310)
+pen.hideturtle()
+pen.write(f'Score : {score}  High Score : {h_score}', align = 'center', font = ('Ariel', 24, 'italic'))
+
 # Snake body storing in list
 segments = []
 
 # Functions of the snake
 def go_direction(d):
-    if not(d == 'up' and head.direction == 'down') and not(d == 'down' and head.direction == 'up') and not(d == 'right' and head.direction == 'left') and not(d == 'left' and head.direction == 'right'):
+    if not(d == 'up' and head.direction == 'down') and not(d == 'down' and head.direction == 'up') and not(d == 'right' and head.direction == 'left') and  not(d == 'left' and head.direction == 'right'):
         head.direction = d 
     return
 
@@ -65,6 +78,15 @@ def collision():
         new_segment.penup()
         segments.append(new_segment)
 
+        global delay
+        delay -= 0.001
+
+        global score, h_score
+        score += 10
+        h_score = max(h_score, score)
+        pen.clear()
+        pen.write(f'Score : {score}  High Score : {h_score}', align = 'center', font = ('Ariel', 24, 'italic'))
+
     # attaching the body part of back of snake
     for index in range(len(segments) - 1, 0, -1):
         segments[index].goto(segments[index - 1].xcor(), segments[index - 1].ycor())
@@ -83,6 +105,15 @@ def fail_border():
         for segment in segments:
             segment.goto(1000,1000)
         segments.clear()
+
+        global delay 
+        delay = 0.1
+
+        global score, h_score
+        h_score = max(h_score, score)
+        score = 0
+        pen.clear()
+        pen.write(f'Score : {score}  High Score : {h_score}', align = 'center', font = ('Ariel', 24, 'italic'))
     return
 
 def fail_snake():
@@ -97,6 +128,14 @@ def fail_snake():
                 segment.goto(1000,1000)
             segments.clear()
 
+            global delay 
+            delay = 0.1
+
+            global score, h_score
+            h_score = max(h_score, score)
+            score = 0
+            pen.clear()
+            pen.write(f'Score : {score}  High Score : {h_score}', align = 'center', font = ('Ariel', 24, 'italic'))
     return
 
 
