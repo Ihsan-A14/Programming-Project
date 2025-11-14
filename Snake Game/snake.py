@@ -1,5 +1,6 @@
 # Programming a basic snake game
 
+import random
 import turtle
 import time
 
@@ -19,12 +20,19 @@ head.shape('square')
 head.color('green')
 head.penup()
 head.goto(0,0)
-head.direction = 'stop'   
+head.direction = 'stop' 
+
+# Snake food
+food = turtle.Turtle()
+food.speed(0)
+food.shape('circle')
+food.color('red')
+food.penup()
+food.goto(0, 100)
 
 # Functions of the snake
 def go_direction(d):
     head.direction = d
-
 
 def move(): 
     if head.direction == 'up':
@@ -39,6 +47,13 @@ def move():
     if head.direction == 'left':
         head.setx(head.xcor() - 20)
 
+
+def collision():
+    if head.distance(food) < 20:
+        food.goto(random.randint(-340, 340), random.randint(-340, 340))
+    return
+
+
 # Keyboard Bindings for directions
 wn.listen()
 wn.onkeypress(lambda: go_direction('up'), 'w')
@@ -50,6 +65,8 @@ wn.onkeypress(lambda: go_direction('right'), 'd')
 # Main game loop
 while True:
     wn.update()
+
+    collision()
 
     move()
 
