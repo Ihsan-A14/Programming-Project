@@ -1,6 +1,9 @@
 # Programming a basic snake game
 
 import turtle
+import time
+
+delay = 0.1
 
 #set up a window/screen
 wn = turtle.Screen()
@@ -18,9 +21,27 @@ head.penup()
 head.goto(0,0)
 head.direction = 'stop'   
 
+# Functions of the snake
+def move(): 
+    if head.direction == 'up':
+        head.sety(head.ycor() + 20)
+
+    if head.direction == 'down':
+        head.sety(head.ycor() - 20)
+
+    if head.direction == 'right':
+        head.setx(head.xcor() + 20)
+
+    if head.direction == 'left':
+        head.setx(head.xcor() - 20)
+
 
 # Main game loop
 while True:
     wn.update()
+
+    move()
+
+    time.sleep(delay)
 
 wn.mainloop()
