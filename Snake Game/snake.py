@@ -35,7 +35,9 @@ segments = []
 
 # Functions of the snake
 def go_direction(d):
-    head.direction = d
+    if not(d == 'up' and head.direction == 'down') and not(d == 'down' and head.direction == 'up') and not(d == 'right' and head.direction == 'left') and not(d == 'left' and head.direction == 'right'):
+        head.direction = d 
+    return
 
 def move(): 
     if head.direction == 'up':
@@ -83,6 +85,21 @@ def fail_border():
         segments.clear()
     return
 
+def fail_snake():
+    for segment in segments:
+        if head.distance(segment) < 20:
+            time.sleep(1)
+            head.goto(0,0)
+            head.direction = 'stop'
+
+            # Changing segment to first move before deleting to remove delay
+            for segment in segments:
+                segment.goto(1000,1000)
+            segments.clear()
+
+    return
+
+
 
 # Keyboard Bindings for directions
 wn.listen()
@@ -101,6 +118,8 @@ while True:
     collision()
 
     move()
+
+    fail_snake()
 
     time.sleep(delay)
 
