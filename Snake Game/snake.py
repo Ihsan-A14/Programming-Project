@@ -30,6 +30,9 @@ food.color('red')
 food.penup()
 food.goto(0, 100)
 
+# Snake body storing in list
+segments = []
+
 # Functions of the snake
 def go_direction(d):
     head.direction = d
@@ -51,6 +54,21 @@ def move():
 def collision():
     if head.distance(food) < 20:
         food.goto(random.randint(-340, 340), random.randint(-340, 340))
+
+        # adding a body part
+        new_segment = turtle.Turtle()
+        new_segment.speed(0)
+        new_segment.shape('square')
+        new_segment.color('grey') if len(segments) % 2 == 0 else new_segment.color('green')
+        new_segment.penup()
+        segments.append(new_segment)
+
+    # attaching the body part of back of snake
+    for index in range(len(segments) - 1, 0, -1):
+        segments[index].goto(segments[index - 1].xcor(), segments[index - 1].ycor())
+
+    if len(segments) > 0:
+        segments[0].goto(head.xcor(), head.ycor())
     return
 
 
