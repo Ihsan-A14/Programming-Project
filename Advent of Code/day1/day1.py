@@ -11,13 +11,12 @@ def password():
 
     count_0 = 0
 
-    with open('input.txt', 'r') as f:
+    with open('/Users/ihsanmuhammad/Documents/Programming Projects/Advent of Code/day1/input.txt', 'r') as f:
         for ins in f:
             if ins[0] == 'L':
                 pointer -= int(ins[1:])
                 while pointer < 0:
                     pointer += 100
-                    count_0 += 1 if comb[pointer] == 0 else 0
                 count_0 += 1 if comb[pointer] == 0 else 0
             if ins[0] == 'R':
                 pointer += int(ins[1:])
@@ -40,7 +39,7 @@ def password_method():
 
     count_0 = 0
 
-    with open('input.txt', 'r') as f:
+    with open('/Users/ihsanmuhammad/Documents/Programming Projects/Advent of Code/day1/input.txt', 'r') as f:
         for ins in f:
 
             dir = ins[0]
@@ -69,7 +68,7 @@ def password_method():
     print(count_0)
 
 def main():
-    #password()
+    password()
     password_method()
 
 if __name__ == '__main__':
