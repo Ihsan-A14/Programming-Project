@@ -22,7 +22,39 @@ def output():
         print(sum)
 
 
+def output2():
+    sum = 0
+    with open('input.txt') as f:
+        for i in f:
+            sum += int(best_12(i))
+    print(sum)
+
+def best_12(line):
+    line = line.strip()
+    digits = 12
+    result = []
+    sum = 0
+    start = 0
+    for i in range(digits, 0, -1):
+        end = len(line) - i + 1
+        max_digit = max(line[start:end])
+
+        
+        start = line.index(max_digit, start, end) + 1
+
+        result.append(max_digit)
+    
+    return ''.join(result)
+
+
+    
+
+                
                 
                     
+def main():
+    output()
+    output2()
 
-output()
+if __name__ == '__main__':
+    main()
